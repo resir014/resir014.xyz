@@ -6,6 +6,8 @@ import HomepageRoot from './homepage-root.astro';
 import BackgroundLayer1 from './images/background-layer-1.png';
 import BackgroundLayer2 from './images/background-layer-2.png';
 import BackgroundLayer3 from './images/background-layer-3.png';
+import HomeSection from './components/home-section.astro';
+import HomeTitle from './components/home-title.astro';
 ---
 
 <HomeLayout title="@resir014" titleTemplate="%s" openGraph={{ title: 'Home' }}>
@@ -33,8 +35,12 @@ import BackgroundLayer3 from './images/background-layer-3.png';
       sizes="1332px"
       class="absolute z-10 hidden lg:block opacity-30 top-[-481px] left-[-513px] w-[1332px] max-w-none pointer-events-none select-none"
     />
-    <div class="absolute z-20 inset-0 w-full h-full flex items-center justify-center p-4">
-      <p>hello, world!</p>
+    <div class="absolute z-20 inset-0 w-full h-full flex items-center justify-end py-6 lg:py-16 px-4 lg:px-16">
+      <div class="flex flex-col items-end justify-center gap-24 w-full max-w-lg">
+        <HomeTitle />
+        <HomeSection title="Socials">h</HomeSection>
+        <HomeSection title="Projects">h</HomeSection>
+      </div>
     </div>
   </HomepageRoot>
 </HomeLayout>
