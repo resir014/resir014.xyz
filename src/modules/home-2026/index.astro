@@ -8,6 +8,7 @@ import BackgroundLayer2 from './images/background-layer-2.png';
 import BackgroundLayer3 from './images/background-layer-3.png';
 import HomeSection from './components/home-section.astro';
 import HomeTitle from './components/home-title.astro';
+import HomeLinkItem from './components/home-link-item.astro';
 ---
 
 <HomeLayout title="@resir014" titleTemplate="%s" openGraph={{ title: 'Home' }}>
@@ -35,11 +36,36 @@ import HomeTitle from './components/home-title.astro';
       sizes="1332px"
       class="absolute z-10 hidden lg:block opacity-30 top-[-481px] left-[-513px] w-[1332px] max-w-none pointer-events-none select-none"
     />
-    <div class="absolute z-20 inset-0 w-full h-full flex items-center justify-end py-6 lg:py-16 px-4 lg:px-16">
-      <div class="flex flex-col items-end justify-center gap-24 w-full max-w-lg">
-        <HomeTitle />
-        <HomeSection title="Socials">h</HomeSection>
-        <HomeSection title="Projects">h</HomeSection>
+    <div class="absolute z-20 inset-0 w-full h-full flex items-center justify-end py-6 lg:py-16 px-4 lg:px-16 overflow-y-auto">
+      <div class="w-full max-w-3xl mx-auto flex flex-col items-end justify-center">
+        <div class="flex flex-col items-end justify-center gap-24 w-full max-w-lg">
+          <HomeTitle />
+          <HomeSection title="Socials">
+            <div class="flex flex-col gap-2">
+              <HomeLinkItem
+                title="Bluesky"
+                handle="resir014.xyz"
+                link="https://bsky.app/profile/resir014.xyz"
+              />
+              <HomeLinkItem
+                title="Twitter"
+                handle="@resir014"
+                link="https://twitter.com/resir014"
+              />
+              <HomeLinkItem
+                title="YouTube"
+                handle="@resir014"
+                link="https://www.youtube.com/@resir014"
+              />
+              <HomeLinkItem
+                title="Twitch"
+                handle="/resir014"
+                link="https://www.twitch.tv/resir014"
+              />
+              <HomeLinkItem title="GitHub" handle="@resir014" link="https://github.com/resir014" />
+            </div>
+          </HomeSection>
+        </div>
       </div>
     </div>
   </HomepageRoot>

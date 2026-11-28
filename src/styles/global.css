@@ -38,7 +38,7 @@
   }
 
   a:focus {
-    @apply outline-hidden ring-[3px] ring-chungking-green-500/60;
+    @apply outline-hidden ring-[3px] ring-secondary-400/60;
   }
 }
 
