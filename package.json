@@ -38,6 +38,7 @@
     "@trpc/react-query": "^10.45.2",
     "@trpc/server": "^10.45.3",
     "astro": "^7.4.7",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "copee": "^1.0.6",
     "date-fns": "^2.24.0",
@@ -57,7 +58,6 @@
     "react-feather": "^2.0.10",
     "rehype-external-links": "^3.0.0",
     "rehype-raw": "^7.0.0",
-    "typeface-inter": "^3.18.1",
     "unist-util-visit": "^5.1.0",
     "zod": "^4.6.6"
   },

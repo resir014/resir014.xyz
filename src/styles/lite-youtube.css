@@ -16,7 +16,7 @@
   }
 
   .youtube-lite:focus {
-    @apply outline-hidden ring-[3px] ring-chungking-green-500/60 ring-inset;
+    @apply outline-hidden ring-[3px] ring-secondary-400/60 ring-inset;
   }
 
   /* gradient */

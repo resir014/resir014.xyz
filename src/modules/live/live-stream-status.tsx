@@ -17,7 +17,7 @@ export const LiveStreamStatus = React.forwardRef<HTMLDivElement, LiveStreamStatu
       <div
         className={clsx(
           'flex flex-col lg:flex-row items-start lg:items-center space-y-1 lg:space-y-0 lg:space-x-4 relative',
-          'leading-tight bg-chungking-grey-800 px-4 py-2 rounded-md shadow-single',
+          'leading-tight bg-neutral-800 px-4 py-2 rounded-md shadow-single',
           className
         )}
         style={style}
@@ -26,13 +26,13 @@ export const LiveStreamStatus = React.forwardRef<HTMLDivElement, LiveStreamStatu
       >
         <div className="flex items-center space-x-2">
           <div
-            className={clsx('w-3 h-3 rounded-full', data ? 'bg-red-500' : 'bg-chungking-grey-500')}
+            className={clsx('w-3 h-3 rounded-full', data ? 'bg-red-500' : 'bg-neutral-500')}
             aria-hidden
           />
-          <span className="font-semibold text-chungking-white">{data ? 'Online' : 'Offline'}</span>
+          <span className="font-semibold text-white">{data ? 'Online' : 'Offline'}</span>
         </div>
         <a
-          className="helper-link-cover text-chungking-grey-300"
+          className="helper-link-cover text-neutral-300"
           href={`https://www.twitch.tv/${username}`}
           target="_blank"
           rel="noopener noreferrer"

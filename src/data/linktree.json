@@ -1,51 +1,55 @@
 [
   {
-    "category": "Follow",
+    "category": "Socials",
     "items": [
-      {
-        "url": "https://twitter.com/resir014",
-        "title": "Twitter",
-        "backgroundColor": "#1da1f2"
-      },
-      {
-        "url": "https://www.threads.net/@resir014",
-        "title": "Threads",
-        "backgroundColor": "#101010"
-      },
       {
         "url": "https://bsky.app/profile/resir014.xyz",
         "title": "Bluesky",
-        "backgroundColor": "#0085ff"
+        "handle": "resir014.xyz"
+      },
+      {
+        "url": "https://twitter.com/resir014",
+        "title": "Twitter",
+        "handle": "@resir014"
+      },
+      {
+        "url": "https://www.youtube.com/@resir014",
+        "title": "YouTube",
+        "handle": "@resir014"
       },
       {
         "url": "https://www.twitch.tv/resir014",
         "title": "Twitch",
-        "backgroundColor": "#9146ff"
-      },
-      {
-        "url": "https://www.youtube.com/c/resir014",
-        "title": "YouTube",
-        "backgroundColor": "#f00"
-      },
-      {
-        "url": "https://cohost.org/resir014",
-        "title": "Cohost",
-        "backgroundColor": "#83254f"
+        "handle": "/resir014"
       },
       {
         "url": "https://github.com/resir014",
         "title": "GitHub",
-        "backgroundColor": "#1b1f23"
+        "handle": "@resir014"
+      }
+    ]
+  },
+  {
+    "category": "Projects",
+    "ctaLink": {
+      "url": "/projects",
+      "label": "More projects"
+    },
+    "items": [
+      {
+        "project": "kawalcovid19.id"
       },
       {
-        "url": "https://discord.gg/ws3P4wf",
-        "title": "Discord",
-        "backgroundColor": "#7289da"
+        "project": "wargabantuwarga"
+      },
+      {
+        "project": "tmviz"
       }
     ]
   },
   {
     "category": "On the Fediverse",
+    "hidden": true,
     "items": [
       {
         "url": "https://icosahedron.website/@resir014",
@@ -56,6 +60,7 @@
   },
   {
     "category": "Trackmania",
+    "hidden": true,
     "items": [
       {
         "url": "https://trackmania.io/#/player/resir014",
@@ -89,6 +94,7 @@
   },
   {
     "category": "Support",
+    "hidden": true,
     "items": [
       {
         "url": "https://saweria.co/resir014",

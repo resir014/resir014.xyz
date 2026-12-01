@@ -1,0 +1,76 @@
+---
+import { getLinktree } from '~/lib/data/linktree';
+import HomeLayout from '~/layouts/home-layout.astro';
+import { Image } from 'astro:assets';
+import HomepageRoot from './homepage-root.astro';
+
+import BackgroundLayer1 from './images/background-layer-1.png';
+import BackgroundLayer2 from './images/background-layer-2.png';
+import BackgroundLayer3 from './images/background-layer-3.png';
+import HomeSection from './components/home-section.astro';
+import HomeTitle from './components/home-title.astro';
+import HomeLinkItem from './components/home-link-item.astro';
+
+const linktree = await getLinktree();
+---
+
+<HomeLayout title="@resir014" titleTemplate="%s" openGraph={{ title: 'Home' }}>
+  <HomepageRoot class="overflow-hidden">
+    <Image
+      src={BackgroundLayer2}
+      alt=""
+      aria-hidden="true"
+      widths={[941, 1303]}
+      sizes="941px"
+      class="absolute z-0 opacity-30 top-[-508px] left-[-42px] w-[941px] max-w-none pointer-events-none select-none"
+    />
+    <Image
+      src={BackgroundLayer1}
+      alt="Background image for the homepage"
+      class="absolute z-0 inset-0 w-full h-full object-cover object-center opacity-20 pointer-events-none select-none"
+      width={1920}
+      height={1080}
+    />
+    <Image
+      src={BackgroundLayer3}
+      alt=""
+      aria-hidden="true"
+      widths={[1332, 2664]}
+      sizes="1332px"
+      class="absolute z-10 hidden lg:block opacity-30 top-[-481px] left-[-513px] w-[1332px] max-w-none pointer-events-none select-none"
+    />
+    <div class="absolute z-20 inset-0 w-full h-full flex items-center justify-end py-6 lg:py-16 px-4 lg:px-16 overflow-y-auto">
+      <div class="w-full max-w-3xl mx-auto flex flex-col items-end justify-center">
+        <div class="flex flex-col items-end justify-center gap-24 w-full max-w-lg">
+          <HomeTitle />
+          {linktree.map(({ category, items, ctaLink }) => (
+            <HomeSection title={category}>
+              <div class="flex flex-col gap-2">
+                {items.map(({ title, handle, url, description }) => (
+                  <HomeLinkItem title={title} handle={handle} link={url}>
+                    {description && (
+                      <p class="text-xs lg:text-sm" slot="description">
+                        {description}
+                      </p>
+                    )}
+                  </HomeLinkItem>
+                ))}
+              </div>
+              {ctaLink && (
+                <a
+                  slot="cta"
+                  href={ctaLink.url}
+                  target={ctaLink.url.startsWith('/') ? undefined : '_blank'}
+                  rel={ctaLink.url.startsWith('/') ? undefined : 'noopener noreferrer'}
+                  class="no-underline hover:underline text-white"
+                >
+                  {ctaLink.label}
+                </a>
+              )}
+            </HomeSection>
+          ))}
+        </div>
+      </div>
+    </div>
+  </HomepageRoot>
+</HomeLayout>

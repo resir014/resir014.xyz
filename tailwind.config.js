@@ -6,7 +6,7 @@ module.exports = {
   presets: [require('@resir014/tailwind-preset-chungking')],
   theme: {
     extend: {
-      typography: theme => ({
+      typography: () => ({
         DEFAULT: {
           css: [
             {
@@ -22,8 +22,8 @@ module.exports = {
         },
         chungking: {
           css: {
-            '--tw-prose-links': theme('colors.chungking-turquoise.500'),
-            '--tw-prose-invert-links': theme('colors.chungking-turquoise.400'),
+            '--tw-prose-links': 'var(--color-secondary-500)',
+            '--tw-prose-invert-links': 'var(--color-secondary-400)',
           },
         },
       }),

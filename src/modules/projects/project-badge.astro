@@ -7,7 +7,7 @@ interface Props {
   colorScheme?: BadgeColorScheme;
 }
 
-const { tag, colorScheme = 'blue' } = Astro.props;
+const { tag, colorScheme = 'primary' } = Astro.props;
 ---
 
 <Badge size="lg" variant="minimal" colorScheme={colorScheme}>

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './theme.css';
 @import './lite-youtube.css';
 @import './shiki-twoslash.css';
 
@@ -27,7 +28,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: theme(colors.gray.200);
+    border-color: var(--color-neutral-200);
   }
 
   /* v4 buttons use the default cursor. */
@@ -37,7 +38,7 @@
   }
 
   a:focus {
-    @apply outline-hidden ring-[3px] ring-chungking-green-500/60;
+    @apply outline-hidden ring-[3px] ring-secondary-400/60;
   }
 }
 

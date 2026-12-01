@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'section'> & {
+  title: string;
+};
+
+const { class: className, title, ...rest } = Astro.props;
+
+// A conditional `slot="cta"` child still registers the slot, so `Astro.slots.has()` is true even
+// when it renders nothing. Check the rendered output instead.
+const cta = Astro.slots.has('cta') ? (await Astro.slots.render('cta')).trim() : '';
+---
+
+<section class:list={['flex flex-col outline outline-white/50 w-full', className]} {...rest}>
+  <div
+    class="flex items-center justify-between w-full pointer-events-none select-none"
+    aria-hidden="true"
+  >
+    <div class="w-2 h-2 bg-white/50" />
+    <div class="w-2 h-2 bg-white/50" />
+  </div>
+  <div class="flex flex-col gap-3 px-2">
+    <div class="flex flex-row items-center gap-1">
+      <h1 class="text-3xl font-bold text-white uppercase">{title}</h1>
+      <span
+        class="text-3xl font-bold text-white/50 pointer-events-none select-none"
+        aria-hidden="true"
+      >
+        //
+      </span>
+    </div>
+    <div class="flex flex-col pb-2">
+      <slot />
+    </div>
+    {cta && (
+      <div class="flex flex-row justify-end py-2">
+        <Fragment set:html={cta} />
+      </div>
+    )}
+  </div>
+  <div
+    class="flex items-center justify-between w-full pointer-events-none select-none"
+    aria-hidden="true"
+  >
+    <div class="w-2 h-2 bg-white/50" />
+    <div class="w-2 h-2 bg-white/50" />
+  </div>
+</section>
