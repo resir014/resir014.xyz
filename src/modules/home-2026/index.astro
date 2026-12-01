@@ -1,4 +1,5 @@
 ---
+import { getLinktree } from '~/lib/data/linktree';
 import HomeLayout from '~/layouts/home-layout.astro';
 import { Image } from 'astro:assets';
 import HomepageRoot from './homepage-root.astro';
@@ -9,6 +10,8 @@ import BackgroundLayer3 from './images/background-layer-3.png';
 import HomeSection from './components/home-section.astro';
 import HomeTitle from './components/home-title.astro';
 import HomeLinkItem from './components/home-link-item.astro';
+
+const linktree = await getLinktree();
 ---
 
 <HomeLayout title="@resir014" titleTemplate="%s" openGraph={{ title: 'Home' }}>
@@ -40,31 +43,32 @@ import HomeLinkItem from './components/home-link-item.astro';
       <div class="w-full max-w-3xl mx-auto flex flex-col items-end justify-center">
         <div class="flex flex-col items-end justify-center gap-24 w-full max-w-lg">
           <HomeTitle />
-          <HomeSection title="Socials">
-            <div class="flex flex-col gap-2">
-              <HomeLinkItem
-                title="Bluesky"
-                handle="resir014.xyz"
-                link="https://bsky.app/profile/resir014.xyz"
-              />
-              <HomeLinkItem
-                title="Twitter"
-                handle="@resir014"
-                link="https://twitter.com/resir014"
-              />
-              <HomeLinkItem
-                title="YouTube"
-                handle="@resir014"
-                link="https://www.youtube.com/@resir014"
-              />
-              <HomeLinkItem
-                title="Twitch"
-                handle="/resir014"
-                link="https://www.twitch.tv/resir014"
-              />
-              <HomeLinkItem title="GitHub" handle="@resir014" link="https://github.com/resir014" />
-            </div>
-          </HomeSection>
+          {linktree.map(({ category, items, ctaLink }) => (
+            <HomeSection title={category}>
+              <div class="flex flex-col gap-2">
+                {items.map(({ title, handle, url, description }) => (
+                  <HomeLinkItem title={title} handle={handle} link={url}>
+                    {description && (
+                      <p class="text-xs lg:text-sm" slot="description">
+                        {description}
+                      </p>
+                    )}
+                  </HomeLinkItem>
+                ))}
+              </div>
+              {ctaLink && (
+                <a
+                  slot="cta"
+                  href={ctaLink.url}
+                  target={ctaLink.url.startsWith('/') ? undefined : '_blank'}
+                  rel={ctaLink.url.startsWith('/') ? undefined : 'noopener noreferrer'}
+                  class="no-underline hover:underline text-white"
+                >
+                  {ctaLink.label}
+                </a>
+              )}
+            </HomeSection>
+          ))}
         </div>
       </div>
     </div>

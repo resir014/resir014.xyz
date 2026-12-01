@@ -6,6 +6,10 @@ type Props = HTMLAttributes<'section'> & {
 };
 
 const { class: className, title, ...rest } = Astro.props;
+
+// A conditional `slot="cta"` child still registers the slot, so `Astro.slots.has()` is true even
+// when it renders nothing. Check the rendered output instead.
+const cta = Astro.slots.has('cta') ? (await Astro.slots.render('cta')).trim() : '';
 ---
 
 <section class:list={['flex flex-col outline outline-white/50 w-full', className]} {...rest}>
@@ -29,9 +33,9 @@ const { class: className, title, ...rest } = Astro.props;
     <div class="flex flex-col pb-2">
       <slot />
     </div>
-    {Astro.slots.has('cta') && (
+    {cta && (
       <div class="flex flex-row justify-end py-2">
-        <slot name="cta" />
+        <Fragment set:html={cta} />
       </div>
     )}
   </div>
