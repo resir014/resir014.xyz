@@ -54,7 +54,9 @@ Dependencies:
 
 - **Task 4 depends on** three pieces of work that each remove `chungking-*` usages this plan does not
   restyle (see Task 3): the homepage/linktree redesign, the `src/components/ui/` CVA rebuild
-  (rebrand checklist), and the `/design` specimen replacement (rebrand checklist).
+  (rebrand checklist, **done 2026-12-01**), and the `/design` specimen replacement (rebrand
+  checklist). The redesign has landed in `src/modules/home-2026/`, but the old `src/modules/home/`
+  and `src/modules/linktree/` still hold `chungking-*` classes until the user removes them.
 - This plan does **not** remove `@config` or `tailwind.config.js`. Loading `@tailwindcss/typography`
   with `@plugin` and deleting `tailwind.config.js` is the next checklist item. Task 4 leaves
   `tailwind.config.js` holding only the typography configuration.

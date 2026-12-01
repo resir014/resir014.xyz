@@ -1,19 +1,79 @@
-import clsx from 'clsx';
+import { cva } from 'class-variance-authority';
 import * as React from 'react';
 
 export type BadgeVariants = 'default' | 'minimal';
-export type BadgeColorScheme =
-  | 'grey'
-  | 'red'
-  | 'orange'
-  | 'green'
-  | 'turquoise'
-  | 'blue'
-  | 'ultramarine'
-  | 'purple'
-  | 'magenta';
-
+export type BadgeColorScheme = 'neutral' | 'primary' | 'secondary' | 'accent' | 'success' | 'error';
 export type BadgeSizes = 'md' | 'lg';
+
+const minimalColors = {
+  neutral: 'text-white',
+  primary: 'text-primary-400',
+  secondary: 'text-secondary-400',
+  accent: 'text-accent-400',
+  success: 'text-success-400',
+  error: 'text-error-400',
+} satisfies Record<BadgeColorScheme, string>;
+
+const defaultColors = {
+  neutral: 'text-neutral-100 bg-neutral-500/25',
+  primary: 'text-neutral-100 bg-primary-500/25',
+  secondary: 'text-neutral-100 bg-secondary-500/25',
+  accent: 'text-neutral-100 bg-accent-500/25',
+  success: 'text-neutral-100 bg-success-500/25',
+  error: 'text-neutral-100 bg-error-500/25',
+} satisfies Record<BadgeColorScheme, string>;
+
+export const badgeVariants = cva('inline-flex items-center rounded-sm font-medium', {
+  variants: {
+    variant: {
+      default: '',
+      minimal: 'py-0.5',
+    } satisfies Record<BadgeVariants, string>,
+    size: {
+      md: 'text-xs',
+      lg: 'text-sm',
+    } satisfies Record<BadgeSizes, string>,
+    colorScheme: {
+      neutral: '',
+      primary: '',
+      secondary: '',
+      accent: '',
+      success: '',
+      error: '',
+    } satisfies Record<BadgeColorScheme, string>,
+  },
+  compoundVariants: [
+    { variant: 'default', size: 'md', class: 'px-2 py-0.5' },
+    { variant: 'default', size: 'lg', class: 'px-2.5 py-0.5' },
+    { variant: 'minimal', colorScheme: 'neutral', class: minimalColors.neutral },
+    { variant: 'minimal', colorScheme: 'primary', class: minimalColors.primary },
+    { variant: 'minimal', colorScheme: 'secondary', class: minimalColors.secondary },
+    { variant: 'minimal', colorScheme: 'accent', class: minimalColors.accent },
+    { variant: 'minimal', colorScheme: 'success', class: minimalColors.success },
+    { variant: 'minimal', colorScheme: 'error', class: minimalColors.error },
+    { variant: 'default', colorScheme: 'neutral', class: defaultColors.neutral },
+    { variant: 'default', colorScheme: 'primary', class: defaultColors.primary },
+    { variant: 'default', colorScheme: 'secondary', class: defaultColors.secondary },
+    { variant: 'default', colorScheme: 'accent', class: defaultColors.accent },
+    { variant: 'default', colorScheme: 'success', class: defaultColors.success },
+    { variant: 'default', colorScheme: 'error', class: defaultColors.error },
+  ],
+  defaultVariants: {
+    variant: 'default',
+    size: 'md',
+    colorScheme: 'neutral',
+  },
+});
+
+/** The dot shown before a `minimal` badge's label. */
+export const badgeDotVariants = cva('mr-1.5 h-2 w-2', {
+  variants: {
+    colorScheme: minimalColors,
+  },
+  defaultVariants: {
+    colorScheme: 'neutral',
+  },
+});
 
 export interface BadgeProps extends React.ComponentPropsWithoutRef<'span'> {
   variant?: BadgeVariants;
@@ -21,108 +81,16 @@ export interface BadgeProps extends React.ComponentPropsWithoutRef<'span'> {
   size?: BadgeSizes;
 }
 
-function getMinimalBadgeColors(colorScheme: BadgeColorScheme = 'grey') {
-  switch (colorScheme) {
-    case 'blue': {
-      return 'text-chungking-blue-400';
-    }
-    case 'green': {
-      return 'text-chungking-green-400';
-    }
-    case 'grey': {
-      return 'text-chungking-white';
-    }
-    case 'magenta': {
-      return 'text-chungking-magenta-400';
-    }
-    case 'orange': {
-      return 'text-chungking-orange-400';
-    }
-    case 'purple': {
-      return 'text-chungking-purple-400';
-    }
-    case 'red': {
-      return 'text-chungking-red-400';
-    }
-    case 'turquoise': {
-      return 'text-chungking-turquoise-400';
-    }
-    default: {
-      return 'text-chungking-white';
-    }
-  }
-}
-
-function getDefaultBadgeColors(colorScheme: BadgeColorScheme = 'grey') {
-  switch (colorScheme) {
-    case 'blue': {
-      return 'text-chungking-grey-100 bg-chungking-blue-500/25';
-    }
-    case 'green': {
-      return 'text-chungking-grey-100 bg-chungking-green-500/25';
-    }
-    case 'grey': {
-      return 'text-chungking-grey-100 bg-chungking-grey-500/25';
-    }
-    case 'magenta': {
-      return 'text-chungking-grey-100 bg-chungking-magenta-500/25';
-    }
-    case 'orange': {
-      return 'text-chungking-grey-100 bg-chungking-orange-500/25';
-    }
-    case 'purple': {
-      return 'text-chungking-grey-100 bg-chungking-purple-500/25';
-    }
-    case 'red': {
-      return 'text-chungking-grey-100 bg-chungking-red-500/25';
-    }
-    case 'turquoise': {
-      return 'text-chungking-grey-100 bg-chungking-turquoise-500/25';
-    }
-    default: {
-      return 'text-chungking-grey-100 bg-chungking-grey-500/25';
-    }
-  }
-}
-
-function getBadgeVariantSizes({
-  variant = 'default',
-  size = 'md',
-}: Pick<BadgeProps, 'variant' | 'size'> = {}) {
-  if (variant === 'minimal') {
-    return 'py-0.5';
-  }
-
-  return size === 'lg' ? 'px-2.5 py-0.5' : 'px-2 py-0.5';
-}
-
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
-  (
-    { children, className, style, variant = 'default', colorScheme = 'grey', size = 'md', ...rest },
-    ref
-  ) => {
+  ({ children, className, variant, colorScheme, size, ...rest }, ref) => {
     return (
       <span
         ref={ref}
-        className={clsx(
-          'inline-flex items-center',
-          getBadgeVariantSizes({ variant, size }),
-          'rounded-sm font-medium',
-          size === 'lg' ? 'text-sm' : 'text-xs',
-          variant === 'minimal'
-            ? getMinimalBadgeColors(colorScheme)
-            : getDefaultBadgeColors(colorScheme),
-          className
-        )}
-        style={style}
+        className={badgeVariants({ variant, colorScheme, size, className })}
         {...rest}
       >
         {variant === 'minimal' ? (
-          <svg
-            className={clsx('mr-1.5 h-2 w-2', getMinimalBadgeColors(colorScheme))}
-            fill="currentColor"
-            viewBox="0 0 8 8"
-          >
+          <svg className={badgeDotVariants({ colorScheme })} fill="currentColor" viewBox="0 0 8 8">
             <circle cx={4} cy={4} r={3} />
           </svg>
         ) : null}
