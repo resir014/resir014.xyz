@@ -35,7 +35,7 @@ export const StatBlock = React.forwardRef<HTMLDivElement, StatBlockProps>(
       if (typeof count !== 'number' || isLoading) {
         return (
           <div
-            className="inline-block rounded-md h-8 sm:h-9 lg:h-10 min-w-[200px] bg-chungking-grey-800"
+            className="inline-block rounded-md h-8 sm:h-9 lg:h-10 min-w-[200px] bg-neutral-800"
             aria-hidden
           />
         );
@@ -51,14 +51,11 @@ export const StatBlock = React.forwardRef<HTMLDivElement, StatBlockProps>(
     return (
       <div
         ref={ref}
-        className={clsx(
-          'p-4 space-y-2 relative border border-chungking-grey-700 rounded-lg',
-          className
-        )}
+        className={clsx('p-4 space-y-2 relative border border-neutral-700 rounded-lg', className)}
         style={style}
         {...rest}
       >
-        <div className="flex items-center space-x-2 text-chungking-grey-200 select-none">
+        <div className="flex items-center space-x-2 text-neutral-200 select-none">
           {renderTitle()}
         </div>
         <div className="flex items-center">{renderCount()}</div>

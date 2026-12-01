@@ -7,7 +7,7 @@ const elementClasses: Partial<Record<string, string[]>> = {
   pre: ['rounded-lg', 'drop-shadow-lg', 'overflow-hidden', 'lg:-mx-12'],
   figure: ['not-prose', 'space-y-2', 'text-center', 'lg:-mx-12'],
   figcaption: ['text-sm'],
-  img: ['mx-auto', 'rounded-lg', 'drop-shadow-lg', 'bg-chungking-grey-800'],
+  img: ['mx-auto', 'rounded-lg', 'drop-shadow-lg', 'bg-neutral-800'],
 };
 
 /**

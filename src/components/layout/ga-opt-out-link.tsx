@@ -8,7 +8,7 @@ export function GaOptOutLink() {
   };
 
   return (
-    <a className="hover:text-chungking-grey-100" href="#" onClick={handleOptOut}>
+    <a className="hover:text-neutral-100" href="#" onClick={handleOptOut}>
       Opt out of Google Analytics tracking.
     </a>
   );

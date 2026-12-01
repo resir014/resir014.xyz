@@ -9,16 +9,16 @@ const { title, link } = Astro.props.bookmark;
 const parsedURL = new URL(link);
 ---
 
-<li class="relative shadow-single overflow-hidden rounded-lg bg-chungking-grey-800 bg-linear-to-r/srgb from-chungking-grey-800 to-chungking-grey-700">
+<li class="relative shadow-single overflow-hidden rounded-lg bg-neutral-800 bg-linear-to-r/srgb from-neutral-800 to-neutral-700">
   <h3 class="text-lg lg:text-xl leading-tight lg:leading-7 px-6 py-3 font-semibold">
     <a
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      class="group no-underline helper-link-cover text-chungking-turquoise-400"
+      class="group no-underline helper-link-cover text-secondary-400"
     >
       <span class="group-hover:underline">{title}</span>&nbsp;&rarr;
     </a>
   </h3>
-  <span class="block text-sm px-6 py-2 bg-chungking-black/70">{parsedURL.host}</span>
+  <span class="block text-sm px-6 py-2 bg-neutral-950/70">{parsedURL.host}</span>
 </li>

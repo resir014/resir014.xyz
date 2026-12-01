@@ -28,7 +28,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: theme(colors.gray.200);
+    border-color: var(--color-neutral-200);
   }
 
   /* v4 buttons use the default cursor. */

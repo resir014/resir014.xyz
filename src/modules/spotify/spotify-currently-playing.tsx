@@ -7,14 +7,11 @@ export function SpotifyCurrentlyPlaying() {
   const { data } = trpc.spotify.getCurrentlyPlaying.useQuery();
 
   return (
-    <div className="flex items-start relative space-x-4 bg-chungking-grey-800 px-4 py-2 rounded-md shadow-single">
+    <div className="flex items-start relative space-x-4 bg-neutral-800 px-4 py-2 rounded-md shadow-single">
       <PlayCircle
         aria-hidden
         size={20}
-        className={clsx(
-          'shrink-0',
-          data?.isPlaying ? 'text-chungking-blue-500' : 'text-chungking-grey-300'
-        )}
+        className={clsx('shrink-0', data?.isPlaying ? 'text-primary-400' : 'text-neutral-300')}
       />
       <p
         className="leading-tight"
@@ -25,15 +22,15 @@ export function SpotifyCurrentlyPlaying() {
             href={data.songUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-chungking-white flex-1 min-w-0 hover:underline helper-link-cover"
+            className="font-semibold text-white flex-1 min-w-0 hover:underline helper-link-cover"
           >
             {data.title}
           </a>
         ) : (
-          <span className="font-semibold text-chungking-white flex-1 min-w-0">Not Playing</span>
+          <span className="font-semibold text-white flex-1 min-w-0">Not Playing</span>
         )}{' '}
-        <span className="text-chungking-grey-300">–</span>&nbsp;
-        <span className="text-chungking-grey-300">{data?.artist ?? 'Spotify'}</span>
+        <span className="text-neutral-300">–</span>&nbsp;
+        <span className="text-neutral-300">{data?.artist ?? 'Spotify'}</span>
       </p>
     </div>
   );

@@ -1,6 +1,4 @@
 ---
-import { colors } from '@resir014/chungking-core';
-
 import { GA_TRACKING_ID } from '~/lib/ga';
 import siteMetadata from '~/lib/data/site-metadata';
 import { getPagePath } from '~/lib/page-path';
@@ -61,8 +59,8 @@ const gaScript = `
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="msapplication-TileColor" content={colors.blue[500]} />
-    <meta name="theme-color" content={colors.blue[500]} />
+    <meta name="msapplication-TileColor" content="#0C0D0F" />
+    <meta name="theme-color" content="#0C0D0F" />
     {googleSiteVerification ? (
       <meta name="google-site-verification" content={googleSiteVerification} />
     ) : null}

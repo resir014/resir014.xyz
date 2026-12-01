@@ -156,6 +156,32 @@ belongs in this task or in a later restyle.
 
 ### 3. Reskin the current pages onto the brand tokens (user-led, repeated)
 
+**Done (2026-12-01), reviewed by the user.** The redesign landed in
+`src/modules/home-2026/` (`/` and `/linktree` both render it). The old `src/modules/home/` and
+`src/modules/linktree/` are no longer imported, but the user is keeping them for reference for now.
+The user chose this mapping, applied in one pass:
+
+| Chungking                                  | Brand token                                               |
+| ------------------------------------------ | --------------------------------------------------------- |
+| `grey-100` … `grey-800`                    | `neutral-` same shade                                     |
+| `grey-900` (page, navbar, navbar menu)     | `neutral-950`                                             |
+| `white`                                    | `white`                                                   |
+| `black` (text on the active navbar item)   | `black`                                                   |
+| `black/70`, `black/75` (overlays)          | `neutral-950/70`, `neutral-950/75`                        |
+| `blue-500` (text)                          | `primary-400`                                             |
+| `turquoise-400`                            | `secondary-400`                                           |
+| `turquoise-500`/`-400` (`prose-chungking`) | `var(--color-secondary-500)`/`var(--color-secondary-400)` |
+| `green-500/60` (`lite-youtube` focus ring) | `secondary-400/60`, like the global `a:focus` ring        |
+| `theme(colors.gray.200)` (default border)  | `var(--color-neutral-200)`                                |
+| `theme-color`, `msapplication-TileColor`   | `#0C0D0F` (`neutral-950`)                                 |
+| Featured Post variants                     | one colour: `border-secondary-500`, `bg-secondary-500/50` |
+| `shadow-single`, `shadow-double`           | kept, as `--shadow-*` literals in `theme.css`             |
+
+Because every featured Post now gets the same colour, `src/lib/color-generator.ts`, `src/lib/prng.ts`,
+and `src/modules/posts/utils/featured-post-variant.ts` were removed. `shadow-hero-inner` and
+`shadow-header-inset` are only used by the old `home`/`linktree` modules, so Task 4 removes them.
+The `theme-color` meta tags moved to `src/modules/_document.astro`.
+
 Start after the homepage/linktree redesign has landed, so the reskin follows the colour usage the
 redesign sets. This is a **reskin**: swap colour classes and values only, and leave layout, spacing,
 and markup as they are. The full redesign replaces these pages later.

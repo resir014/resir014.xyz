@@ -31,7 +31,7 @@ export const SpotifyTopTrackItem: React.FC<SpotifyTopTrackItemProps> = ({
                 {title}
               </a>
             </p>
-            <span className="block flex-1 min-w-0 truncate text-chungking-grey-300">{artist}</span>
+            <span className="block flex-1 min-w-0 truncate text-neutral-300">{artist}</span>
           </div>
         </>
       );
@@ -39,13 +39,13 @@ export const SpotifyTopTrackItem: React.FC<SpotifyTopTrackItemProps> = ({
 
     return (
       <>
-        <div className="block rounded-xs w-12 h-12 bg-chungking-grey-800" aria-hidden />
+        <div className="block rounded-xs w-12 h-12 bg-neutral-800" aria-hidden />
         <div className="flex-1 min-w-0">
           <div className="flex items-center h-6" aria-hidden>
-            <div className="block flex-1 rounded-xs h-4 bg-chungking-grey-800" />
+            <div className="block flex-1 rounded-xs h-4 bg-neutral-800" />
           </div>
           <div className="flex items-center h-6" aria-hidden>
-            <div className="block flex-1 rounded-xs h-4 bg-chungking-grey-800" />
+            <div className="block flex-1 rounded-xs h-4 bg-neutral-800" />
           </div>
         </div>
       </>
@@ -53,8 +53,8 @@ export const SpotifyTopTrackItem: React.FC<SpotifyTopTrackItemProps> = ({
   };
 
   return (
-    <div className="flex flex-row items-start relative space-x-2 py-2 border-b border-b-chungking-grey-800">
-      <p className="shrink-0 font-semibold select-none tabular-nums text-chungking-grey-400">
+    <div className="flex flex-row items-start relative space-x-2 py-2 border-b border-b-neutral-800">
+      <p className="shrink-0 font-semibold select-none tabular-nums text-neutral-400">
         {index.toString().padStart(2, '0')}
       </p>
       {renderTrackItem()}

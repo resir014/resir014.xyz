@@ -1,10 +1,8 @@
 ---
 /* eslint-disable jsx-a11y/prefer-tag-over-role */
 import clsx from 'clsx';
-import { getColorSchemeBySeed } from '~/lib/color-generator';
 import { formatPostDate } from '~/lib/date-formatter';
 import type { PostMetadata } from '~/types/posts';
-import { generateVariantColor, type FeaturedPostItemVariants } from './utils/featured-post-variant';
 
 interface Props {
   class?: string;
@@ -14,13 +12,11 @@ interface Props {
 const { post, class: className } = Astro.props;
 const { title, lead, date, slug, header_image } = post;
 const postDate = new Date(date);
-const variantColor = generateVariantColor(getColorSchemeBySeed(slug) as FeaturedPostItemVariants);
 ---
 
 <article
   class={clsx(
-    'h-entry flex flex-col justify-between relative border-4 rounded-xl shadow-lg overflow-hidden',
-    variantColor.border,
+    'h-entry flex flex-col justify-between relative border-4 rounded-xl shadow-lg overflow-hidden border-secondary-500',
     className
   )}
 >
@@ -34,14 +30,14 @@ const variantColor = generateVariantColor(getColorSchemeBySeed(slug) as Featured
           class="absolute inset-0 size-full object-cover"
         />
       </div>
-      <div role="presentation" class={clsx('absolute w-full h-full', variantColor.bg, 'z-20')} />
-      <div role="presentation" class="absolute w-full h-full bg-chungking-black/75 z-30" />
+      <div role="presentation" class="absolute w-full h-full bg-secondary-500/50 z-20" />
+      <div role="presentation" class="absolute w-full h-full bg-neutral-950/75 z-30" />
     </>
   ) : null}
   <div class="flex flex-col justify-between w-full h-full p-4 z-50 space-y-6">
     <div class="space-y-2">
       <time
-        class="dt-published text-chungking-grey-400 text-xs lg:text-sm"
+        class="dt-published text-neutral-400 text-xs lg:text-sm"
         datetime={postDate.toISOString()}
       >
         {formatPostDate(postDate)}
@@ -49,7 +45,7 @@ const variantColor = generateVariantColor(getColorSchemeBySeed(slug) as Featured
       {title ? (
         <h3 class="text-lg lg:text-xl font-semibold leading-tight lg:leading-7">{title}</h3>
       ) : null}
-      {lead ? <p class="text-sm lg:text-base text-chungking-grey-200">{lead}</p> : null}
+      {lead ? <p class="text-sm lg:text-base text-neutral-200">{lead}</p> : null}
     </div>
     <div>
       <a href={`/posts/${slug}`} class="helper-link-cover group">

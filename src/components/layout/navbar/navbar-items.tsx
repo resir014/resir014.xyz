@@ -28,8 +28,8 @@ export const NavbarItems: React.FC<NavbarItemsProps> = ({ items, currentPath }) 
             <a
               href={item.as ?? item.path}
               className={clsx('block px-2 py-1 rounded-md', {
-                'bg-chungking-white text-chungking-black font-semibold': isActive,
-                'hover:bg-chungking-white/10 focus:bg-chungking-white/10': !isActive,
+                'bg-white text-black font-semibold': isActive,
+                'hover:bg-white/10 focus:bg-white/10': !isActive,
               })}
             >
               {item.name}
